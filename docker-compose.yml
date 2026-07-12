@@ -1,0 +1,45 @@
+services:
+  users-1:
+    build:
+      context: .
+      dockerfile: cmd/mockbackend/Dockerfile
+    environment:
+      NAME: users-1
+      PORT: "9001"
+      FAILURE_RATE: "0"
+    ports:
+      - "9001:9001"
+
+  users-2:
+    build:
+      context: .
+      dockerfile: cmd/mockbackend/Dockerfile
+    environment:
+      NAME: users-2
+      PORT: "9002"
+      # Deliberately flaky, so the gateway's health checker visibly excludes
+      # it from the load-balancing pool during `docker compose up`.
+      FAILURE_RATE: "0.3"
+    ports:
+      - "9002:9002"
+
+  orders-1:
+    build:
+      context: .
+      dockerfile: cmd/mockbackend/Dockerfile
+    environment:
+      NAME: orders-1
+      PORT: "9003"
+    ports:
+      - "9003:9003"
+
+  gateway:
+    build:
+      context: .
+      dockerfile: cmd/gateway/Dockerfile
+    ports:
+      - "8080:8080"
+    depends_on:
+      - users-1
+      - users-2
+      - orders-1

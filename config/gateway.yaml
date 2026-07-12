@@ -1,0 +1,48 @@
+# Example gateway configuration used by `docker compose up`.
+#
+# Two routes demonstrate the gateway's main features:
+#   - users: two backends (load balancing), one deliberately flaky
+#     (health-check-driven exclusion), short-TTL caching enabled.
+#   - orders: a single backend, caching explicitly disabled to show the
+#     per-route override.
+
+listen: ":8080"
+
+timeouts:
+  read: 5s
+  write: 10s
+  idle: 60s
+  shutdown: 15s
+
+rate_limit:
+  requests_per_second: 20
+  burst: 40
+
+cache:
+  enabled: true
+  default_ttl: 10s
+  max_entries: 1000
+
+routes:
+  - name: users
+    path_prefix: /api/users
+    cache_ttl: 5s
+    health_check:
+      path: /healthz
+      interval: 5s
+      timeout: 2s
+      healthy_threshold: 2
+      unhealthy_threshold: 3
+    backends:
+      - url: http://users-1:9001
+      - url: http://users-2:9002
+
+  - name: orders
+    path_prefix: /api/orders
+    cache_enabled: false
+    health_check:
+      path: /healthz
+      interval: 5s
+      timeout: 2s
+    backends:
+      - url: http://orders-1:9003

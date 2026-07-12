@@ -1,0 +1,24 @@
+# build output
+/bin/
+/out/
+*.exe
+*.test
+
+# go tooling
+/vendor/
+
+# coverage
+*.out
+coverage.html
+
+# editors
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# os
+.DS_Store
+Thumbs.db
+
+# logs
+*.log
