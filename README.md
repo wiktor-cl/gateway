@@ -1,5 +1,7 @@
 # gateway
 
+[![CI](https://github.com/wiktor-cl/gateway/actions/workflows/ci.yml/badge.svg)](https://github.com/wiktor-cl/gateway/actions/workflows/ci.yml)
+
 A production-shaped API gateway / reverse proxy written in idiomatic Go,
 using only the standard library for HTTP handling (`net/http` +
 `net/http/httputil`) - no web framework. It routes requests to backend pools
